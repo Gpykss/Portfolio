@@ -1,0 +1,79 @@
+[
+  {
+    "repo": "pythonscrapingtool",
+    "category": "automation",
+    "title": "Gpykss Harvester Engine",
+    "why": "Manual data collection was a bottleneck for market research. Built an automated FastAPI & Next.js pipeline to harvest and structure open pre-seed investor tables into clean CSV data.",
+    "logic": "FastAPI backend with BeautifulSoup parsing, pandas DataFrame for clean tabular structure, and Next.js frontend. Streams files directly via memory buffer to avoid filesystem overhead.",
+    "ai": "Used AI to generate adaptive CSS parser selectors resilient to DOM changes, and to write the data cleaning and memory-buffered stream generation logic.",
+    "liveUrl": "https://pythonscrapingtool.vercel.app",
+    "tags": ["Next.js", "FastAPI", "Python", "BeautifulSoup", "Pandas"],
+    "completion": 100
+  },
+  {
+    "repo": "gold-ai-trading-bot",
+    "category": "automation",
+    "title": "MetaTrader 5 Gold Trading Bot",
+    "why": "Eliminated emotional decision-making from XAUUSD (Gold) trading by automating entry, exit, and risk management logic based on quantified technical analysis rule-sets.",
+    "logic": "Python backend communicating with MetaTrader 5 terminal, TA-Lib for indicator calculation, backtest.py for 5-year backtesting simulation, and a React + Vite dashboard for live signal monitoring.",
+    "ai": "AI helped write the backtesting simulation harness, vectorized signal logic, and automated trailing stop-loss algorithms to handle high volatility.",
+    "liveUrl": "",
+    "tags": ["Python", "MetaTrader 5", "Vite", "React", "Trading Bot"],
+    "completion": 85
+  },
+  {
+    "repo": "trans-move",
+    "category": "fintech",
+    "title": "TransGlobal Moves Logistics",
+    "why": "Built a client-facing booking and tracking platform for relocation services to digitize quotes, route estimation, and client invoices.",
+    "logic": "Next.js App Router for server-rendered page performance, Supabase for authentication and PostgreSQL data management, react-hook-form + Zod for strict multi-step validation, Google Maps API for distance calculation, and PDF generation for invoices.",
+    "ai": "Used AI to draft the PostgreSQL DB schema, optimize Google Maps distance fetch caching, and generate custom PDF layouts dynamically.",
+    "liveUrl": "https://trans-move.vercel.app",
+    "tags": ["Next.js", "Supabase", "Google Maps", "React PDF", "Zod"],
+    "completion": 90
+  },
+  {
+    "repo": "Unlukt",
+    "category": "fintech",
+    "title": "Unlukt Creator Live Monetization",
+    "why": "A high-performance premium creator platform built to enable exclusive video uploads, video processing, and real-time live-streaming monetization.",
+    "logic": "React + Vite + GSAP and Framer Motion for state-of-the-art animations, Agora RTC SDK for ultra-low latency video streaming, Firebase Firestore/Storage for real-time messaging/DB, and FFmpeg/Sharp client/server media processing.",
+    "ai": "AI assisted in configuring Agora's stream token security handshake, setting up Firestore security rules, and optimizing framer-motion layout transitions.",
+    "liveUrl": "https://unlukt.vercel.app",
+    "tags": ["React", "Agora RTC", "Firebase", "Framer Motion", "GSAP"],
+    "completion": 95
+  },
+  {
+    "repo": "deroyal_foundation",
+    "category": "fintech",
+    "title": "De-Royal Charity Foundation",
+    "why": "Designed and shipped a premium responsive landing page for a non-profit foundation to drive donations, showcase community work, and list upcoming events.",
+    "logic": "Next.js with Tailwind CSS for layout styling, Framer Motion for fluid scroll and entry animations, and Lenis for smooth momentum scrolling.",
+    "ai": "Used AI to co-design the typography, structure the events calendar component, and fine-tune CSS scroll performance.",
+    "liveUrl": "https://deroyal-foundation.vercel.app",
+    "tags": ["Next.js", "Tailwind CSS", "Framer Motion", "Lenis Scroll"],
+    "completion": 100
+  },
+  {
+    "repo": "Arsenal-Fan-Site",
+    "category": "fintech",
+    "title": "Arsenal FC Fan Website",
+    "why": "A web application for Arsenal FC supporters to track match schedules, team statistics, player profiles, and news.",
+    "logic": "React/Next.js for interactive dynamic routing and state management, CSS modules/Tailwind for styling, and integration with third-party football stats APIs.",
+    "ai": "AI generated layout configurations, structured player card stats data, and assisted in building responsive UI breakpoints.",
+    "liveUrl": "https://arsenalfan-site.netlify.app/",
+    "tags": ["React", "Tailwind CSS", "Football API", "CSS Modules"],
+    "completion": 100
+  },
+  {
+    "repo": "gpykss.github.io",
+    "category": "fintech",
+    "title": "Developer Portfolio",
+    "why": "Needed a high-performance, SEO-optimized personal brand site that reflects my identity as a Trader × Tech Builder — not a generic template.",
+    "logic": "Next.js App Router with static generation, Tailwind CSS, Framer Motion for fluid animations, GitHub API for live repo data, and a custom accordion project gallery.",
+    "ai": "AI generated the Carbon Mint design spec, wrote the GitHub API integration layer, and co-designed the accordion interaction model.",
+    "liveUrl": "https://gpykss.github.io",
+    "tags": ["Next.js", "Tailwind CSS", "Framer Motion", "GitHub API"],
+    "completion": 100
+  }
+]
