@@ -2,95 +2,78 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Download, Terminal } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <header
-      id="site-header"
       style={{
         position: 'fixed',
         top: 0,
         left: 0,
         right: 0,
-        zIndex: 50,
-        transition: 'background 0.3s ease, backdrop-filter 0.3s ease, border-bottom 0.3s ease',
-        background: scrolled
-          ? 'rgba(2, 6, 23, 0.85)'
-          : 'transparent',
-        backdropFilter: scrolled ? 'blur(16px)' : 'none',
-        WebkitBackdropFilter: scrolled ? 'blur(16px)' : 'none',
-        borderBottom: scrolled
-          ? '1px solid rgba(16, 185, 129, 0.1)'
-          : '1px solid transparent',
+        zIndex: 100,
+        transition: 'background-color 0.3s, backdrop-filter 0.3s, border-color 0.3s',
+        backgroundColor: scrolled ? 'rgba(10, 10, 10, 0.8)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(12px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid transparent',
       }}
     >
       <div
-        style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0 24px',
-          height: '68px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
+        className="container nav-container"
       >
-        {/* Logo + Name */}
-        <Link
-          href="/"
-          id="nav-logo"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            textDecoration: 'none',
-          }}
-        >
+        <Link href="/" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <div
+            className="logo"
             style={{
-              width: '32px',
-              height: '32px',
-              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-              borderRadius: '8px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              fontFamily: "'AlimamaShuHeiTi-Bold', sans-serif",
+              fontWeight: 'bold',
+              letterSpacing: '2px',
+              background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
             }}
           >
-            <Terminal size={16} color="#020617" strokeWidth={2.5} />
+            GJ.
           </div>
-          <span
-            style={{
-              fontWeight: 800,
-              fontSize: '1rem',
-              color: '#f8fafc',
-              letterSpacing: '-0.02em',
-            }}
-          >
-            Godspower John Okon
-          </span>
         </Link>
 
-        {/* Resume Download Button */}
-        <a
-          href="/Godspower_John_Okon_Resume.pdf"
-          download
-          id="download-resume-btn"
-          className="btn-outline"
-          aria-label="Download Godspower John Okon's Resume"
-        >
-          <Download size={15} />
-          <span>Download Resume</span>
-        </a>
+        <nav className="nav-links-wrap">
+          {[
+            { href: '#about', label: 'About' },
+            { href: '#skills', label: 'Skills' },
+            { href: '#projects', label: 'Projects' },
+            { href: '#contact', label: 'Contact' },
+          ].map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              style={{
+                fontFamily: "'AlibabaSans-Medium', sans-serif",
+                color: 'var(--text-primary)',
+                transition: 'color 0.3s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = 'var(--accent-primary)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = 'var(--text-primary)';
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );

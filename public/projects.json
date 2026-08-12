@@ -1,13 +1,35 @@
 [
   {
-    "repo": "pythonscrapingtool",
-    "category": "automation",
-    "title": "Gpykss Harvester Engine",
-    "why": "Manual data collection was a bottleneck for market research. Built an automated FastAPI & Next.js pipeline to harvest and structure open pre-seed investor tables into clean CSV data.",
-    "logic": "FastAPI backend with BeautifulSoup parsing, pandas DataFrame for clean tabular structure, and Next.js frontend. Streams files directly via memory buffer to avoid filesystem overhead.",
-    "ai": "Used AI to generate adaptive CSS parser selectors resilient to DOM changes, and to write the data cleaning and memory-buffered stream generation logic.",
-    "liveUrl": "https://pythonscrapingtool.vercel.app",
-    "tags": ["Next.js", "FastAPI", "Python", "BeautifulSoup", "Pandas"],
+    "repo": "Unlukt",
+    "category": "fintech",
+    "title": "Unlukt Creator Live Monetization",
+    "why": "A high-performance premium creator platform built to enable exclusive video uploads, video processing, and real-time live-streaming monetization.",
+    "logic": "React + Vite + GSAP and Framer Motion for state-of-the-art animations, Agora RTC SDK for ultra-low latency video streaming, Firebase Firestore/Storage for real-time messaging/DB, and FFmpeg/Sharp client/server media processing.",
+    "ai": "AI assisted in configuring Agora's stream token security handshake, setting up Firestore security rules, and optimizing framer-motion layout transitions.",
+    "liveUrl": "https://unlukt.vercel.app",
+    "tags": ["React", "Agora RTC", "Firebase", "Framer Motion", "GSAP"],
+    "completion": 95
+  },
+  {
+    "repo": "proxyvaultng",
+    "category": "fintech",
+    "title": "ProxyVault NG Dashboard",
+    "why": "A management dashboard and backend billing gateway for residential proxy routing and SMS OTP verification. Enables automated local Naira payment processing and service provisioning.",
+    "logic": "Express server hosted on Vercel, MongoDB Mongoose for session and user state tracking, node-cron for automated proxy status checks, and Resend API for notification delivery.",
+    "ai": "Used AI to map the Naira gateway webhook verification handshakes and optimize node-cron automated proxy verification intervals.",
+    "liveUrl": "https://proxyvaultng.vercel.app",
+    "tags": ["Node.js", "Express", "MongoDB", "Mongoose", "Vercel"],
+    "completion": 95
+  },
+  {
+    "repo": "Arsenal-Fan-Site",
+    "category": "fintech",
+    "title": "Arsenal FC Fan Website",
+    "why": "A web application for Arsenal FC supporters to track match schedules, team statistics, player profiles, and news.",
+    "logic": "React/Next.js for interactive dynamic routing and state management, CSS modules/Tailwind for styling, and integration with third-party football stats APIs.",
+    "ai": "AI generated layout configurations, structured player card stats data, and assisted in building responsive UI breakpoints.",
+    "liveUrl": "https://arsenalfan-site.netlify.app/",
+    "tags": ["React", "Tailwind CSS", "Football API", "CSS Modules"],
     "completion": 100
   },
   {
@@ -22,6 +44,17 @@
     "completion": 85
   },
   {
+    "repo": "pythonscrapingtool",
+    "category": "automation",
+    "title": "Gpykss Harvester Engine",
+    "why": "Manual data collection was a bottleneck for market research. Built an automated FastAPI & Next.js pipeline to harvest and structure open pre-seed investor tables into clean CSV data.",
+    "logic": "FastAPI backend with BeautifulSoup parsing, pandas DataFrame for clean tabular structure, and Next.js frontend. Streams files directly via memory buffer to avoid filesystem overhead.",
+    "ai": "Used AI to generate adaptive CSS parser selectors resilient to DOM changes, and to write the data cleaning and memory-buffered stream generation logic.",
+    "liveUrl": "https://pythonscrapingtool.vercel.app",
+    "tags": ["Next.js", "FastAPI", "Python", "BeautifulSoup", "Pandas"],
+    "completion": 100
+  },
+  {
     "repo": "trans-move",
     "category": "fintech",
     "title": "TransGlobal Moves Logistics",
@@ -33,17 +66,6 @@
     "completion": 90
   },
   {
-    "repo": "Unlukt",
-    "category": "fintech",
-    "title": "Unlukt Creator Live Monetization",
-    "why": "A high-performance premium creator platform built to enable exclusive video uploads, video processing, and real-time live-streaming monetization.",
-    "logic": "React + Vite + GSAP and Framer Motion for state-of-the-art animations, Agora RTC SDK for ultra-low latency video streaming, Firebase Firestore/Storage for real-time messaging/DB, and FFmpeg/Sharp client/server media processing.",
-    "ai": "AI assisted in configuring Agora's stream token security handshake, setting up Firestore security rules, and optimizing framer-motion layout transitions.",
-    "liveUrl": "https://unlukt.vercel.app",
-    "tags": ["React", "Agora RTC", "Firebase", "Framer Motion", "GSAP"],
-    "completion": 95
-  },
-  {
     "repo": "deroyal_foundation",
     "category": "fintech",
     "title": "De-Royal Charity Foundation",
@@ -52,17 +74,6 @@
     "ai": "Used AI to co-design the typography, structure the events calendar component, and fine-tune CSS scroll performance.",
     "liveUrl": "https://deroyal-foundation.vercel.app",
     "tags": ["Next.js", "Tailwind CSS", "Framer Motion", "Lenis Scroll"],
-    "completion": 100
-  },
-  {
-    "repo": "Arsenal-Fan-Site",
-    "category": "fintech",
-    "title": "Arsenal FC Fan Website",
-    "why": "A web application for Arsenal FC supporters to track match schedules, team statistics, player profiles, and news.",
-    "logic": "React/Next.js for interactive dynamic routing and state management, CSS modules/Tailwind for styling, and integration with third-party football stats APIs.",
-    "ai": "AI generated layout configurations, structured player card stats data, and assisted in building responsive UI breakpoints.",
-    "liveUrl": "https://arsenalfan-site.netlify.app/",
-    "tags": ["React", "Tailwind CSS", "Football API", "CSS Modules"],
     "completion": 100
   },
   {

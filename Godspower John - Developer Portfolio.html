@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godspower John - Developer Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'AlibabaSans-Regular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/AlibabaSans-Regular.otf') format('opentype');
+            font-weight: normal;
+        }
+        @font-face {
+            font-family: 'AlibabaSans-Medium';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/AlibabaSans-Medium.otf') format('opentype');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'AlimamaShuHeiTi-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/AlimamaShuHeiTi-Bold.otf') format('opentype');
+            font-weight: bold;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --accent-primary: #00d2ff;
+            --accent-secondary: #3a7bd5;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --spacing-lg: 120px;
+            --spacing-md: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'AlibabaSans-Regular', sans-serif;
+            width: 1920px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-family: 'AlibabaSans-Medium';
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 800px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, rgba(10, 10, 10, 0) 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 120px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            color: var(--text-secondary);
+            font-family: 'AlibabaSans-Medium';
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero h2::before {
+            content: '';
+            display: inline-block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), transparent);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 20px 40px;
+            font-family: 'AlibabaSans-Medium';
+            font-size: 18px;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+            border-radius: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 60px;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+        }
+
+        /* About Section */
+        .about {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .about-text {
+            font-size: 22px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-number {
+            font-family: 'AlimamaShuHeiTi-Bold';
+            font-size: 64px;
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: var(--spacing-lg) 0;
+            position: relative;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card i {
+            font-size: 40px;
+            color: var(--accent-primary);
+        }
+
+        .skill-name {
+            font-family: 'AlibabaSans-Medium';
+            font-size: 24px;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .project-img-placeholder {
+            height: 400px;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .project-img-placeholder i {
+            font-size: 80px;
+            color: rgba(255,255,255,0.1);
+        }
+
+        .project-info {
+            padding: 40px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--accent-primary);
+            border-radius: 20px;
+            font-size: 14px;
+            font-family: 'AlibabaSans-Medium';
+        }
+
+        .project-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+            font-family: 'AlibabaSans-Medium';
+            font-size: 18px;
+        }
+
+        .project-link i {
+            color: var(--accent-primary);
+            transition: transform 0.3s ease;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0, 210, 255, 0.05), transparent);
+        }
+
+        .contact h2 {
+            font-size: 80px;
+            margin-bottom: 40px;
+        }
+
+        .contact p {
+            font-size: 24px;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-inline: auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .social-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">GJ.</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Godspower<br>John</h1>
+            <h2>Software Developer</h2>
+            <div>
+                <a href="#projects" class="btn">View My Work <i class="ri-arrow-right-line" style="margin-left: 10px;"></i></a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <h2 class="section-title">01. About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a passionate software developer dedicated to building elegant, efficient, and user-centric digital experiences. With a strong foundation in modern web technologies, I bridge the gap between design and robust engineering.</p>
+                    <br>
+                    <p>My approach involves continuous learning and applying cutting-edge solutions to solve complex problems, always striving for clean code and scalable architectures.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">05+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">40+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+            <h2 class="section-title">02. Tech Stack</h2>
+            <div class="skills-grid">
+                <div class="skill-card"><i class="ri-html5-fill"></i><span class="skill-name">HTML5 / CSS3</span></div>
+                <div class="skill-card"><i class="ri-javascript-fill"></i><span class="skill-name">JavaScript (ES6+)</span></div>
+                <div class="skill-card"><i class="ri-reactjs-fill"></i><span class="skill-name">React / Next.js</span></div>
+                <div class="skill-card"><i class="ri-nodejs-fill"></i><span class="skill-name">Node.js</span></div>
+                <div class="skill-card"><i class="ri-terminal-box-fill"></i><span class="skill-name">Python</span></div>
+                <div class="skill-card"><i class="ri-database-2-fill"></i><span class="skill-name">SQL / NoSQL</span></div>
+                <div class="skill-card"><i class="ri-github-fill"></i><span class="skill-name">Git / GitHub</span></div>
+                <div class="skill-card"><i class="ri-server-fill"></i><span class="skill-name">AWS / Cloud</span></div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <h2 class="section-title">03. Selected Works</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-img-placeholder">
+                        <i class="ri-dashboard-2-line"></i>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MongoDB</span>
+                        </div>
+                        <h3 class="project-title">Fintech Dashboard Pro</h3>
+                        <p class="project-desc">A comprehensive financial analytics dashboard featuring real-time data visualization, secure transaction processing, and responsive design for enterprise clients.</p>
+                        <a href="#" class="project-link">View Project <i class="ri-external-link-line"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-img-placeholder">
+                        <i class="ri-shopping-bag-3-line"></i>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="tag">Next.js</span>
+                            <span class="tag">Tailwind</span>
+                            <span class="tag">Stripe</span>
+                        </div>
+                        <h3 class="project-title">Modern E-Commerce</h3>
+                        <p class="project-desc">A headless e-commerce platform with blazing fast performance, seamless checkout experience, and a custom CMS for inventory management.</p>
+                        <a href="#" class="project-link">View Project <i class="ri-external-link-line"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <h2>Let's build something amazing together.</h2>
+            <p>Currently available for freelance opportunities and full-time roles. If you have a project that needs some creative engineering, I'd love to hear about it.</p>
+            <a href="/cdn-cgi/l/email-protection#0e666b6262614e69616a7d7e61796b7c64616660206a6b78" class="btn" style="padding: 25px 60px; font-size: 24px;"><span class="__cf_email__" data-cfemail="91f9f4fdfdfed1f6fef5e2e1fee6f4e3fbfef9ffbff5f4e7">[email&#160;protected]</span></a>
+            
+            <div class="social-links">
+                <a href="#" class="social-btn"><i class="ri-github-fill"></i></a>
+                <a href="#" class="social-btn"><i class="ri-linkedin-fill"></i></a>
+                <a href="#" class="social-btn"><i class="ri-twitter-x-line"></i></a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2024 Godspower John. Designed & Built with precision.</p>
+        </footer>
+    </div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

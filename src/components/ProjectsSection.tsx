@@ -38,7 +38,7 @@ function getProjectDetails(): ProjectDetail[] {
 async function RepoList() {
   const [repos, details] = await Promise.all([getRepos(), getProjectDetails()]);
 
-  if (repos.length === 0) {
+  if (details.length === 0) {
     return (
       <div
         style={{
@@ -52,7 +52,7 @@ async function RepoList() {
       >
         <AlertCircle size={32} style={{ color: '#334155' }} />
         <p style={{ fontSize: '0.9rem' }}>
-          Could not load repositories. Check your GitHub username or try again later.
+          Could not load projects. Check your configuration or try again later.
         </p>
       </div>
     );
@@ -73,7 +73,7 @@ function LoadingState() {
         color: '#64748b',
       }}
     >
-      <Loader2 size={20} style={{ color: '#10b981', animation: 'spin 1s linear infinite' }} />
+      <Loader2 size={20} style={{ color: 'var(--accent-primary)', animation: 'spin 1s linear infinite' }} />
       <span style={{ fontSize: '0.9rem' }}>Loading repositories…</span>
     </div>
   );
@@ -85,38 +85,32 @@ export default function ProjectsSection() {
       id="projects"
       aria-labelledby="projects-heading"
       style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        padding: '80px 24px 100px',
+        padding: 'var(--spacing-lg) 24px',
       }}
     >
-      {/* Section Header */}
-      <div style={{ marginBottom: '56px' }}>
-        <span className="section-label" style={{ marginBottom: '16px', display: 'inline-flex' }}>
-          Project Engine
-        </span>
+      <div className="container" style={{ padding: 0 }}>
+        {/* Section Header */}
         <h2
           id="projects-heading"
+          className="section-title"
           style={{
-            fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
-            fontWeight: 800,
-            letterSpacing: '-0.03em',
-            color: '#f8fafc',
-            marginTop: '16px',
-            marginBottom: '16px',
+            fontSize: 'clamp(2rem, 5vw, 60px)',
+            fontFamily: "'AlimamaShuHeiTi-Bold', sans-serif",
+            fontWeight: 'bold',
+            marginBottom: 'var(--spacing-md)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '30px',
           }}
         >
-          Systems I&apos;ve shipped.
+          03. Selected Works
         </h2>
-        <p style={{ color: '#64748b', fontSize: '1rem', maxWidth: '480px', lineHeight: 1.65 }}>
-          Every project has a problem, a logic, and an AI layer. Click to expand any card.
-        </p>
-      </div>
 
-      {/* Repo List with Suspense */}
-      <Suspense fallback={<LoadingState />}>
-        <RepoList />
-      </Suspense>
+        {/* Repo List with Suspense */}
+        <Suspense fallback={<LoadingState />}>
+          <RepoList />
+        </Suspense>
+      </div>
     </section>
   );
 }
